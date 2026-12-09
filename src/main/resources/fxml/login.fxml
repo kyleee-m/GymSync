@@ -4,104 +4,83 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
 
 <BorderPane prefHeight="760" prefWidth="1280" styleClass="root-pane" stylesheets="@../css/login.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group3.gymsync.controller.LoginController">
     
     
     <!-- LEFT PANEL: 3D Visual / Media Card -->
     <left>
-        <StackPane prefWidth="520" styleClass="left-panel">
+        <StackPane prefHeight="760.0" prefWidth="565.0" styleClass="left-panel">
             <padding>
                 <Insets bottom="16" left="16" top="16" />
             </padding>
-             <!-- Optional: bind an Image in your controller or set via CSS -->
-             <ImageView fx:id="heroImageView" fitHeight="729.0" fitWidth="516.0" preserveRatio="true">
-            <image>
-               <Image url="@../images/login_photo.png" />
-            </image>
-         </ImageView>
+            <children>
+                <ImageView fx:id="heroImageView" fitHeight="728.0" fitWidth="480.0">
+                    <image>
+                        <Image url="@../images/login_photo.png" />
+                    </image>
+                    <clip>
+                        <Rectangle width="480.0" height="728.0" arcWidth="30.0" arcHeight="30.0" />
+                    </clip>
+                </ImageView>
+            </children>
         </StackPane>
     </left>
 
     <!-- RIGHT PANEL: Top bar, Centered Form, Footer -->
     <center>
-        <VBox styleClass="right-panel" VBox.vgrow="ALWAYS">
+        <StackPane styleClass="right-panel">
             <!-- Top Right Prompt -->
-            <HBox alignment="CENTER_RIGHT" styleClass="top-bar">
+            <HBox alignment="CENTER_RIGHT" styleClass="top-bar" StackPane.alignment="TOP_RIGHT">
                 <padding>
                     <Insets bottom="12" left="40" right="40" top="24" />
                 </padding>
-                <Label styleClass="muted-text" text="New to the gym?" />
                 <Region prefWidth="8" />
-                <Hyperlink fx:id="createAccountLink" styleClass="top-link" text="Create an account ↗" />
             </HBox>
 
             <!-- Centered Login Form -->
-            <StackPane VBox.vgrow="ALWAYS">
-                <VBox maxWidth="420" spacing="20" styleClass="form-container">
-                    <!-- Header -->
-                    <VBox spacing="6">
-                        <Label styleClass="eyebrow-label" text="BACK TO YOUR BEST" />
-                        <Label styleClass="title-label" text="Hello." />
-                        <Label styleClass="subtitle-text" text="Your members, payments, and check-ins. All in one place." wrapText="true" />
-                    </VBox>
-
-                    <!-- Email Field -->
-                    <VBox spacing="8">
-                        <Label styleClass="field-label" text="Username" />
-                        <TextField fx:id="usernameField" promptText="Enter your username" styleClass="dark-input" />
-                    </VBox>
-
-                    <!-- Password Field + Eye Toggle -->
-                    <VBox spacing="8">
-                        <Label styleClass="field-label" text="Password" />
-                        <StackPane alignment="CENTER_RIGHT">
-                            <PasswordField fx:id="passwordField" promptText="Enter your password" styleClass="dark-input, password-field" />
-                            <TextField fx:id="visiblePasswordField" managed="false" promptText="Enter your password" styleClass="dark-input, password-field" visible="false" />
-                            <Button fx:id="togglePasswordBtn" focusTraversable="false" styleClass="eye-button" text="👁" />
-                        </StackPane>
-                    </VBox>
-
-                    <!-- Remember me & Forgot password -->
-                    <GridPane>
-                        <columnConstraints>
-                            <ColumnConstraints hgrow="ALWAYS" />
-                            <ColumnConstraints halignment="RIGHT" />
-                        </columnConstraints>
-                        <rowConstraints>
-                            <RowConstraints vgrow="SOMETIMES" />
-                        </rowConstraints>
-
-                        <CheckBox fx:id="rememberMeCheckBox" styleClass="remember-checkbox" text="Remember me" GridPane.columnIndex="0" />
-
-                        <Hyperlink fx:id="forgotPasswordLink" styleClass="inline-link" text="Forgot password?" GridPane.columnIndex="1" />
-                    </GridPane>
-
-                    <Label fx:id="errorLabel" managed="false" visible="false" wrapText="true">
-                        <VBox.margin>
-                            <Insets bottom="12" />
-                        </VBox.margin>
-
-                    </Label>
-
-                    <!-- Primary CTA Button -->
-                    <Button fx:id="loginButton" maxWidth="Infinity" onAction="#handleLogin" styleClass="primary-button" text="Log in   →">
-                        <VBox.margin>
-                            <Insets top="4" />
-                        </VBox.margin>
-                    </Button>
+            <VBox maxWidth="420" spacing="20" styleClass="form-container" StackPane.alignment="CENTER">
+                <StackPane.margin>
+                    <Insets top="150" right="24" bottom="20" left="24" />
+                </StackPane.margin>
+                <!-- Header -->
+                <VBox spacing="6">
+                    <Label styleClass="eyebrow-label" text="BACK TO YOUR BEST" />
+                    <Label styleClass="title-label" text="Hello." />
+                    <Label styleClass="subtitle-text" text="Your members, payments, and check-ins. All in one place." wrapText="true" />
                 </VBox>
-            </StackPane>
 
-            <!-- Bottom Footer -->
-            <HBox alignment="CENTER" spacing="48" styleClass="footer-bar">
-                <padding>
-                    <Insets bottom="24" left="40" right="40" top="12" />
-                </padding>
-                <Label styleClass="footer-text" text="© 2026 Prism Fit" />
-                <Hyperlink fx:id="privacyPolicyLink" styleClass="footer-link" text="Privacy policy" />
-                <Hyperlink fx:id="termsLink" styleClass="footer-link" text="Terms" />
-            </HBox>
-        </VBox>
+                <!-- Email Field -->
+                <VBox spacing="8">
+                    <Label styleClass="field-label" text="Admin" />
+                    <TextField fx:id="usernameField" promptText="Enter your username" styleClass="dark-input" />
+                </VBox>
+
+                <!-- Password Field + Eye Toggle -->
+                <VBox spacing="8">
+                    <Label styleClass="field-label" text="Password" />
+                    <StackPane alignment="CENTER_RIGHT">
+                        <PasswordField fx:id="passwordField" promptText="Enter your password" styleClass="dark-input, password-field" />
+                        <TextField fx:id="visiblePasswordField" managed="false" promptText="Enter your password" styleClass="dark-input, password-field" visible="false" />
+                        <Button fx:id="togglePasswordBtn" focusTraversable="false" styleClass="eye-button" text="👁" />
+                    </StackPane>
+                </VBox>
+
+                <Label fx:id="errorLabel" managed="false" visible="false" wrapText="true">
+                    <VBox.margin>
+                        <Insets bottom="5" />
+                    </VBox.margin>
+
+                </Label>
+
+                <!-- Primary CTA Button -->
+                <Button fx:id="loginButton" maxWidth="Infinity" onAction="#handleLogin" styleClass="primary-button" text="Log in →">
+                    <VBox.margin>
+                        <Insets top="10" />
+                    </VBox.margin>
+                </Button>
+            </VBox>
+        </StackPane>
     </center>
 </BorderPane>

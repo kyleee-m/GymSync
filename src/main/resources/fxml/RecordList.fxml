@@ -65,7 +65,7 @@
         <VBox styleClass="promo-card">
          <StackPane prefHeight="150.0" prefWidth="200.0">
             <children>
-               <ImageView fitHeight="173.0" fitWidth="177.0" pickOnBounds="true" preserveRatio="true">
+               <ImageView fitHeight="200.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
                   <image>
                      <Image url="@../images/record_photo.png" />
                   </image>

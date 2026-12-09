@@ -59,7 +59,7 @@
 
         <!-- Promo card (image set in CSS: .promo-image) -->
         <VBox styleClass="promo-card">
-         <ImageView fitHeight="202.0" fitWidth="196.0" pickOnBounds="true" preserveRatio="true">
+         <ImageView fitHeight="200.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
             <image>
                <Image url="@../images/dashboard_photoA.png" />
             </image>
@@ -126,7 +126,7 @@
                         <StackPane prefHeight="150.0" prefWidth="200.0">
                             <children>
                                 <Region minWidth="322" prefWidth="322" styleClass="banner-image" />
-                                <ImageView fitHeight="147.0" fitWidth="329.0" translateX="2.0" pickOnBounds="true" preserveRatio="false">
+                                <ImageView fitHeight="147.0" fitWidth="329.0" pickOnBounds="true" preserveRatio="false" translateX="2.0">
                                     <image>
                                         <Image url="@../images/dashboard_photoB.png" />
                                     </image>
@@ -138,11 +138,11 @@
                                                 <!-- Line to top-right curve start (329 - 20 = 309) -->
                                                 <LineTo x="309" y="0" />
                                                 <!-- Top-right rounded corner -->
-                                                <ArcTo x="329" y="20" radiusX="20" radiusY="20" sweepFlag="true" />
+                                                <ArcTo radiusX="20" radiusY="20" sweepFlag="true" x="329" y="20" />
                                                 <!-- Line down to bottom-right curve start (147 - 20 = 127) -->
                                                 <LineTo x="329" y="127" />
                                                 <!-- Bottom-right rounded corner -->
-                                                <ArcTo x="309" y="147" radiusX="20" radiusY="20" sweepFlag="true" />
+                                                <ArcTo radiusX="20" radiusY="20" sweepFlag="true" x="309" y="147" />
                                                 <!-- Line to bottom-left (sharp) and close -->
                                                 <LineTo x="0" y="147" />
                                                 <ClosePath />

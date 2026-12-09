@@ -1,226 +1,204 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.net.URL?>
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.SVGPath?>
+<?import java.net.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
 
-<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.group3.gymsync.controller.MemberController"
-      styleClass="root-pane" prefWidth="1280" prefHeight="760">
+<HBox prefHeight="760" prefWidth="1280" styleClass="root-pane" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group3.gymsync.controller.MemberController">
     <stylesheets>
-        <URL value="@../css/dashboard.css"/>
-        <URL value="@../css/controls.css"/>
-        <URL value="@../css/addmember.css"/>
+        <URL value="@../css/dashboard.css" />
+        <URL value="@../css/controls.css" />
+        <URL value="@../css/addmember.css" />
     </stylesheets>
 
     <!-- ================= SIDEBAR ================= -->
-    <VBox styleClass="sidebar" prefWidth="218" minWidth="218" maxWidth="218">
+    <VBox maxWidth="218" minWidth="218" prefWidth="218" styleClass="sidebar">
 
-        <VBox styleClass="brand" spacing="6">
-            <Label text="prism fit" styleClass="brand-name"/>
-            <Label text="GYM OPERATIONS" styleClass="brand-sub"/>
+        <VBox spacing="6" styleClass="brand">
+            <Label styleClass="brand-name" text="prism fit" />
+            <Label styleClass="brand-sub" text="GYM OPERATIONS" />
         </VBox>
 
         <VBox spacing="6" styleClass="nav-list">
-            <Button fx:id="navDashboard" text="Dashboard" styleClass="nav-item"
-                    maxWidth="Infinity" onAction="#handleNavDashboard">
+            <Button fx:id="navDashboard" maxWidth="Infinity" onAction="#handleNavDashboard" styleClass="nav-item" text="Dashboard">
                 <graphic>
-                    <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
-                             content="M3 3h7v7H3z M14 3h7v7h-7z M14 14h7v7h-7z M3 14h7v7H3z"/>
+                    <SVGPath content="M3 3h7v7H3z M14 3h7v7h-7z M14 14h7v7h-7z M3 14h7v7H3z" scaleX="0.75" scaleY="0.75" styleClass="icon-nav" />
                 </graphic>
             </Button>
-            <Button fx:id="navMembers" text="Members" styleClass="nav-item, nav-item-active"
-                    maxWidth="Infinity" onAction="#handleNavMembers">
+            <Button fx:id="navMembers" maxWidth="Infinity" onAction="#handleNavMembers" styleClass="nav-item, nav-item-active" text="Members">
                 <graphic>
-                    <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
-                             content="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75"/>
+                    <SVGPath content="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75" scaleX="0.75" scaleY="0.75" styleClass="icon-nav" />
                 </graphic>
             </Button>
-            <Button fx:id="navMemberships" text="Memberships" styleClass="nav-item"
-                    maxWidth="Infinity" onAction="#handleNavMemberships">
+            <Button fx:id="navMemberships" maxWidth="Infinity" onAction="#handleNavMemberships" styleClass="nav-item" text="Memberships">
                 <graphic>
-                    <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
-                             content="M2 5h20v14H2z M2 10h20"/>
+                    <SVGPath content="M2 5h20v14H2z M2 10h20" scaleX="0.75" scaleY="0.75" styleClass="icon-nav" />
                 </graphic>
             </Button>
-            <Button fx:id="navPayments" text="Payments" styleClass="nav-item"
-                    maxWidth="Infinity" onAction="#handleNavPayments">
+            <Button fx:id="navPayments" maxWidth="Infinity" onAction="#handleNavPayments" styleClass="nav-item" text="Payments">
                 <graphic>
-                    <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
-                             content="M2 5h20v14H2z M2 10h20 M6 15h4"/>
+                    <SVGPath content="M2 5h20v14H2z M2 10h20 M6 15h4" scaleX="0.75" scaleY="0.75" styleClass="icon-nav" />
                 </graphic>
             </Button>
-            <Button fx:id="navAttendance" text="Attendance" styleClass="nav-item"
-                    maxWidth="Infinity" onAction="#handleNavAttendance">
+            <Button fx:id="navAttendance" maxWidth="Infinity" onAction="#handleNavAttendance" styleClass="nav-item" text="Attendance">
                 <graphic>
-                    <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
-                             content="M9 11l3 3L22 4 M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                    <SVGPath content="M9 11l3 3L22 4 M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" scaleX="0.75" scaleY="0.75" styleClass="icon-nav" />
                 </graphic>
             </Button>
-            <Button fx:id="navReports" text="Reports" styleClass="nav-item"
-                    maxWidth="Infinity" onAction="#handleNavReports">
+            <Button fx:id="navReports" maxWidth="Infinity" onAction="#handleNavReports" styleClass="nav-item" text="Reports">
                 <graphic>
-                    <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
-                             content="M4 20V10 M12 20V4 M20 20v-6"/>
+                    <SVGPath content="M4 20V10 M12 20V4 M20 20v-6" scaleX="0.75" scaleY="0.75" styleClass="icon-nav" />
                 </graphic>
             </Button>
-            <Button fx:id="navRecordList" text="Record list" styleClass="nav-item"
-                    maxWidth="Infinity" onAction="#handleNavRecordList">
+            <Button fx:id="navRecordList" maxWidth="Infinity" onAction="#handleNavRecordList" styleClass="nav-item" text="Record list">
                 <graphic>
-                    <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
-                             content="M8 6h13 M8 12h13 M8 18h13 M3 6h.01 M3 12h.01 M3 18h.01"/>
+                    <SVGPath content="M8 6h13 M8 12h13 M8 18h13 M3 6h.01 M3 12h.01 M3 18h.01" scaleX="0.75" scaleY="0.75" styleClass="icon-nav" />
                 </graphic>
             </Button>
         </VBox>
 
-        <Region VBox.vgrow="ALWAYS"/>
+        <Region VBox.vgrow="ALWAYS" />
 
         <VBox styleClass="promo-card">
-            <Region styleClass="promo-image" prefHeight="156" minHeight="156"/>
-            <VBox styleClass="promo-text" spacing="4">
-                <Label text="Built for your next rep." styleClass="promo-title"/>
-                <Label text="One gym. Every detail." styleClass="promo-sub"/>
+         <StackPane prefHeight="150.0" prefWidth="200.0">
+            <children>
+               <ImageView fitHeight="185.0" fitWidth="186.0" pickOnBounds="true" preserveRatio="true">
+                  <image>
+                     <Image url="@../images/members_photo.png" />
+                  </image>
+               </ImageView>
+            </children>
+         </StackPane>
+            <VBox spacing="4" styleClass="promo-text">
+                <Label styleClass="promo-title" text="Built for your next rep." />
+                <Label styleClass="promo-sub" text="One gym. Every detail." />
             </VBox>
         </VBox>
 
-        <Button text="Sign out" styleClass="nav-item" maxWidth="Infinity" onAction="#handleLogout">
+        <Button maxWidth="Infinity" onAction="#handleLogout" styleClass="nav-item" text="Sign out">
             <graphic>
-                <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
-                         content="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9"/>
+                <SVGPath content="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9" scaleX="0.75" scaleY="0.75" styleClass="icon-nav" />
             </graphic>
-            <VBox.margin><Insets top="12"/></VBox.margin>
+            <VBox.margin><Insets top="12" /></VBox.margin>
         </Button>
     </VBox>
 
     <!-- ================= MAIN AREA ================= -->
-    <VBox HBox.hgrow="ALWAYS" styleClass="main-area">
+    <VBox styleClass="main-area" HBox.hgrow="ALWAYS">
 
         <!-- Top bar -->
-        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="16">
-            <Label text="Workspace  /  Add member" styleClass="breadcrumb"/>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Label fx:id="topbarDateLabel" text="Today" styleClass="topbar-date"/>
-            <Button text="Refresh  ⟳" styleClass="btn-ghost" onAction="#handleRefresh"/>
-            <Button text="Quick check-in  ↗" styleClass="btn-outline" onAction="#handleQuickCheckIn"/>
+        <HBox alignment="CENTER_LEFT" spacing="16" styleClass="topbar">
+            <Label styleClass="breadcrumb" text="Workspace  /  Add member" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="topbarDateLabel" styleClass="topbar-date" text="Today" />
+            <Button onAction="#handleRefresh" styleClass="btn-ghost" text="Refresh  ⟳" />
+            <Button onAction="#handleQuickCheckIn" styleClass="btn-outline" text="Quick check-in  ↗" />
             <VBox spacing="2" styleClass="user-chip">
-                <Label fx:id="welcomeLabel" text="Welcome" styleClass="user-name"/>
-                <Label text="Administrator" styleClass="user-role"/>
+                <Label fx:id="welcomeLabel" styleClass="user-name" text="Welcome" />
+                <Label styleClass="user-role" text="Administrator" />
             </VBox>
         </HBox>
 
         <!-- Page content -->
         <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll" VBox.vgrow="ALWAYS">
-            <VBox styleClass="content" spacing="24">
+            <VBox spacing="24" styleClass="content">
 
                 <!-- Heading row -->
                 <HBox alignment="CENTER_LEFT" spacing="14">
                     <VBox spacing="6" HBox.hgrow="ALWAYS">
-                        <Label text="Add a member" styleClass="page-title"/>
-                        <Label text="Create a member record, then assign a membership." styleClass="page-sub"/>
+                        <Label styleClass="page-title" text="Add a member" />
+                        <Label styleClass="page-sub" text="Create a member record, then assign a membership." />
                     </VBox>
-                    <Button text="Main menu  ↗" styleClass="btn-outline" onAction="#handleMainMenu"/>
+                    <Button onAction="#handleMainMenu" styleClass="btn-outline" text="Main menu  ↗" />
                 </HBox>
 
                 <!-- Main Split: Personal Info Form (Left) + Start With The Person Card (Right) -->
-                <HBox spacing="24" alignment="TOP_LEFT">
+                <HBox alignment="TOP_LEFT" spacing="24">
                     <!-- Personal Information Card -->
-                    <VBox spacing="18" HBox.hgrow="ALWAYS" styleClass="card, panel">
+                    <VBox spacing="18" styleClass="card, panel" HBox.hgrow="ALWAYS">
                         <VBox spacing="4">
-                            <Label text="Personal information" styleClass="panel-title"/>
-                            <Label text="Contact details are used to identify members at check-in." styleClass="panel-sub"/>
+                            <Label styleClass="panel-title" text="Personal information" />
+                            <Label styleClass="panel-sub" text="Contact details are used to identify members at check-in." />
                         </VBox>
 
                         <VBox spacing="8">
-                            <Label text="Full name" styleClass="field-label"/>
-                            <TextField fx:id="fullNameField" promptText="Jordan Ellis" styleClass="dark-input"/>
+                            <Label styleClass="field-label" text="Full name" />
+                            <TextField fx:id="fullNameField" promptText="Jordan Ellis" styleClass="dark-input" />
                         </VBox>
 
                         <GridPane hgap="16" vgap="14">
                             <columnConstraints>
-                                <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
-                                <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
                             </columnConstraints>
                             <rowConstraints>
-                                <RowConstraints vgrow="SOMETIMES"/>
+                                <RowConstraints vgrow="SOMETIMES" />
                             </rowConstraints>
 
                             <VBox spacing="8" GridPane.columnIndex="0">
-                                <Label text="Contact number" styleClass="field-label"/>
-                                <TextField fx:id="contactNumberField" promptText="+1 415 555 0219" styleClass="dark-input"/>
+                                <Label styleClass="field-label" text="Contact number" />
+                                <TextField fx:id="contactNumberField" promptText="+1 415 555 0219" styleClass="dark-input" />
                             </VBox>
 
                             <VBox spacing="8" GridPane.columnIndex="1">
-                                <Label text="Email address" styleClass="field-label"/>
-                                <TextField fx:id="emailField" promptText="jordan.ellis@example.com" styleClass="dark-input"/>
+                                <Label styleClass="field-label" text="Email address" />
+                                <TextField fx:id="emailField" promptText="jordan.ellis@example.com" styleClass="dark-input" />
                             </VBox>
                         </GridPane>
 
                         <GridPane hgap="16" vgap="14">
                             <columnConstraints>
-                                <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
-                                <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
                             </columnConstraints>
                             <rowConstraints>
-                                <RowConstraints vgrow="SOMETIMES"/>
+                                <RowConstraints vgrow="SOMETIMES" />
                             </rowConstraints>
 
                             <VBox spacing="8" GridPane.columnIndex="0">
-                                <Label text="Member ID" styleClass="field-label"/>
-                                <TextField fx:id="memberCodeField" promptText="Assigned automatically"
-                                           editable="false" focusTraversable="false"
-                                           styleClass="dark-input, readonly-input"/>
+                                <Label styleClass="field-label" text="Member ID" />
+                                <TextField fx:id="memberCodeField" editable="false" focusTraversable="false" promptText="Assigned automatically" styleClass="dark-input, readonly-input" />
                             </VBox>
 
                             <VBox spacing="8" GridPane.columnIndex="1">
-                                <Label text="Record status" styleClass="field-label"/>
-                                <TextField fx:id="recordStatusField" text="Pending membership"
-                                           editable="false" focusTraversable="false"
-                                           styleClass="dark-input, readonly-input"/>
+                                <Label styleClass="field-label" text="Record status" />
+                                <TextField fx:id="recordStatusField" editable="false" focusTraversable="false" styleClass="dark-input, readonly-input" text="Pending membership" />
                             </VBox>
                         </GridPane>
 
-                        <Separator styleClass="card-divider"/>
+                        <Separator styleClass="card-divider" />
 
                         <VBox spacing="4">
-                            <Label text="MEMBER RECORD" styleClass="eyebrow"/>
-                            <Label text="A membership can be assigned after creating this record." styleClass="panel-sub"/>
+                            <Label styleClass="eyebrow" text="MEMBER RECORD" />
+                            <Label styleClass="panel-sub" text="A membership can be assigned after creating this record." />
                         </VBox>
                     </VBox>
 
                     <!-- Right Guide Card -->
-                    <VBox spacing="16" prefWidth="342" minWidth="320" styleClass="accent-card, panel">
+                    <VBox minWidth="320" prefWidth="342" spacing="16" styleClass="accent-card, panel">
                         <VBox spacing="8">
-                            <Label text="Start with the person." styleClass="guide-title" wrapText="true"/>
-                            <Label text="Create the member record first. Then assign a daily or monthly plan and record their payment."
-                                   styleClass="panel-sub" wrapText="true"/>
+                            <Label styleClass="guide-title" text="Start with the person." wrapText="true" />
+                            <Label styleClass="panel-sub" text="Create the member record first. Then assign a daily or monthly plan and record their payment." wrapText="true" />
                         </VBox>
 
                         <VBox spacing="12">
-                            <padding><Insets top="10"/></padding>
-                            <Label text="NEXT STEPS" styleClass="eyebrow"/>
+                            <padding><Insets top="10" /></padding>
+                            <Label styleClass="eyebrow" text="NEXT STEPS" />
 
-                            <HBox spacing="10" alignment="CENTER_LEFT">
-                                <Label text="01" styleClass="step-num"/>
-                                <Label text="Create member record" styleClass="row-name"/>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label styleClass="step-num" text="01" />
+                                <Label styleClass="row-name" text="Create member record" />
                             </HBox>
-                            <HBox spacing="10" alignment="CENTER_LEFT">
-                                <Label text="02" styleClass="step-num"/>
-                                <Label text="Assign membership" styleClass="row-muted"/>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label styleClass="step-num" text="02" />
+                                <Label styleClass="row-muted" text="Assign membership" />
                             </HBox>
-                            <HBox spacing="10" alignment="CENTER_LEFT">
-                                <Label text="03" styleClass="step-num"/>
-                                <Label text="Record payment &amp; check in" styleClass="row-muted"/>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label styleClass="step-num" text="03" />
+                                <Label styleClass="row-muted" text="Record payment &amp; check in" />
                             </HBox>
                         </VBox>
                     </VBox>
@@ -228,13 +206,12 @@
 
                 <!-- Action Buttons Row -->
                 <HBox alignment="CENTER_RIGHT" spacing="12">
-                    <Label fx:id="feedbackLabel" wrapText="true" maxWidth="Infinity"
-                           HBox.hgrow="ALWAYS" styleClass="feedback-label"/>
-                    <Button text="Cancel" styleClass="btn-outline" onAction="#handleCancel"/>
-                    <Button text="Create member" styleClass="btn-primary" onAction="#handleCreateMember"/>
+                    <Label fx:id="feedbackLabel" maxWidth="Infinity" styleClass="feedback-label" wrapText="true" HBox.hgrow="ALWAYS" />
+                    <Button onAction="#handleCancel" styleClass="btn-outline" text="Cancel" />
+                    <Button onAction="#handleCreateMember" styleClass="btn-primary" text="Create member" />
                 </HBox>
 
-                <Label text="Member details are stored in the active gym database." styleClass="helper-note"/>
+                <Label styleClass="helper-note" text="Member details are stored in the active gym database." />
 
             </VBox>
         </ScrollPane>

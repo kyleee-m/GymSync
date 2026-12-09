@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
@@ -58,7 +59,11 @@
 
         <!-- Promo card (image set in CSS: .promo-image) -->
         <VBox styleClass="promo-card">
-            <Region minHeight="156" prefHeight="156" styleClass="promo-image" />
+         <ImageView fitHeight="202.0" fitWidth="196.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+               <Image url="@../images/dashboard_photoA.png" />
+            </image>
+         </ImageView>
             <VBox spacing="4" styleClass="promo-text">
                 <Label styleClass="promo-title" text="Built for your next rep." />
                 <Label styleClass="promo-sub" text="One gym. Every detail." />
@@ -118,7 +123,36 @@
                         <VBox alignment="BOTTOM_RIGHT" styleClass="banner-action">
                             <Button onAction="#handleAddMember" prefWidth="147" styleClass="btn-primary" text="Add member" />
                         </VBox>
-                        <Region minWidth="322" prefWidth="322" styleClass="banner-image" />
+                        <StackPane prefHeight="150.0" prefWidth="200.0">
+                            <children>
+                                <Region minWidth="322" prefWidth="322" styleClass="banner-image" />
+                                <ImageView fitHeight="147.0" fitWidth="329.0" translateX="2.0" pickOnBounds="true" preserveRatio="false">
+                                    <image>
+                                        <Image url="@../images/dashboard_photoB.png" />
+                                    </image>
+                                    <clip>
+                                        <Path fill="BLACK" strokeWidth="0">
+                                            <elements>
+                                                <!-- Start at top-left (sharp) -->
+                                                <MoveTo x="0" y="0" />
+                                                <!-- Line to top-right curve start (329 - 20 = 309) -->
+                                                <LineTo x="309" y="0" />
+                                                <!-- Top-right rounded corner -->
+                                                <ArcTo x="329" y="20" radiusX="20" radiusY="20" sweepFlag="true" />
+                                                <!-- Line down to bottom-right curve start (147 - 20 = 127) -->
+                                                <LineTo x="329" y="127" />
+                                                <!-- Bottom-right rounded corner -->
+                                                <ArcTo x="309" y="147" radiusX="20" radiusY="20" sweepFlag="true" />
+                                                <!-- Line to bottom-left (sharp) and close -->
+                                                <LineTo x="0" y="147" />
+                                                <ClosePath />
+                                            </elements>
+                                        </Path>
+                                    </clip>
+                                </ImageView>
+                            </children>
+                        </StackPane>
+
                     </HBox>
 
                     <!-- Stat cards -->
